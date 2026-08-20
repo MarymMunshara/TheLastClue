@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Last Clue | Detective Case #047</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+<div class="noise"></div>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-icon">✦</div>
+
+        <div>
+            <h1>THE LAST CLUE</h1>
+            <span>INTERACTIVE INVESTIGATION UNIT</span>
+        </div>
+    </div>
+
+    <div class="case-status">
+        <span class="status-dot"></span>
+        <span>CASE #047</span>
+        <strong id="headerStatus">ACTIVE</strong>
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- CASE INTRO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">CONFIDENTIAL CASE FILE</span>
+
+            <h2>THE VANISHING CROWN</h2>
+
+            <p>
+                A priceless royal crown disappeared from the Blackwood Museum
+                during a 13-minute security blackout.
+            </p>
+
+            <div class="hero-meta">
+                <span>📍 Blackwood Museum</span>
+                <span>🕚 11:47 PM</span>
+                <span>⚠ Restricted Area</span>
+            </div>
+
+            <button class="primary-btn" onclick="startInvestigation()">
+                <span>START INVESTIGATION</span>
+                <b>→</b>
+            </button>
+
+        </div>
+
+        <div class="case-stamp">
+            <span>CASE</span>
+            <strong>047</strong>
+            <small>UNSOLVED</small>
+        </div>
+
+    </section>
+
+
+
+    <section id="dashboard" class="hidden">
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon">🔎</span>
+                <div>
+                    <small>CLUES FOUND</small>
+                    <strong id="clueCount">0 / 12</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">👤</span>
+                <div>
+                    <small>SUSPECTS ANALYZED</small>
+                    <strong id="suspectCount">0 / 4</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⚡</span>
+                <div>
+                    <small>ATTEMPTS</small>
+                    <strong id="attempts">5</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📊</span>
+                <div>
+                    <small>PROGRESS</small>
+                    <strong id="progressText">0%</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="progress-box">
+
+            <div class="progress-header">
+                <span>INVESTIGATION PROGRESS</span>
+                <strong id="progressNumber">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+        </div>
+
+
+        <nav class="tabs">
+
+            <button class="tab active" onclick="showSection('brief', this)">
+                📁 Case Brief
+            </button>
+
+            <button class="tab" onclick="showSection('suspects', this)">
+                👥 Suspects
+            </button>
+
+            <button class="tab" onclick="showSection('evidence', this)">
+                🔎 Evidence
+            </button>
+
+            <button class="tab" onclick="showSection('timeline', this)">
+                🕐 Timeline
+            </button>
+
+            <button class="tab" onclick="showSection('interrogation', this)">
+                💬 Interrogation
+            </button>
+
+            <button class="tab" onclick="showSection('accuse', this)">
+                ⚖ Accusation
+            </button>
+
+        </nav>
+
+
+        <section id="brief" class="tab-content active-content">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">MISSION</span>
+                    <h2>Case Brief</h2>
+                </div>
+
+                <span class="classified">CLASSIFIED</span>
+
+            </div>
+
+            <div class="brief-grid">
+
+                <article class="brief-card large">
+
+                    <span class="card-label">THE INCIDENT</span>
+
+                    <h3>The Crown Has Vanished</h3>
+
+                    <p>
+                        At exactly 11:47 PM, the Blackwood Museum's security
+                        cameras stopped recording. When power returned thirteen
+                        minutes later, the Royal Blackwood Crown was gone from
+                        its locked display.
+                    </p>
+
+                    <p>
+                        No windows were broken. The main doors remained locked.
+                        Only four people had legitimate access to the restricted
+                        wing that night.
+                    </p>
+
+                </article>
+
+
+                <article class="brief-card">
+
+                    <span class="card-label">OBJECT</span>
+
+                    <h3>Royal Blackwood Crown</h3>
+
+                    <div class="object-icon">♛</div>
+
+                    <p>
+                        Estimated value: <strong>$2.8 Million</strong>
+                    </p>
+
+                </article>
+
+
+                <article class="brief-card">
+
+                    <span class="card-label">SECURITY</span>
+
+                    <h3>13 Minute Blackout</h3>
+
+                    <p>
+                        Security system went offline from:
+                    </p>
+
+                    <div class="time-range">
+                        11:47 PM
+                        <span>→</span>
+                        12:00 AM
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="warning-box">
+                <span>⚠</span>
+                <div>
+                    <strong>Detective's Warning</strong>
+                    <p>
+                        Not every suspicious detail proves guilt.
+                        Connect evidence before making your accusation.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section id="suspects" class="tab-content">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">PERSONS OF INTEREST</span>
+                    <h2>The Suspects</h2>
+                </div>
+
+                <span class="counter" id="suspectCounter">0 / 4 INVESTIGATED</span>
+
+            </div>
+
+            <div class="suspects-grid" id="suspectsGrid"></div>
+
+        </section>
+
+
+        <section id="evidence" class="tab-content">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">CRIME SCENE</span>
+                    <h2>Evidence Room</h2>
+                </div>
+
+                <span class="counter">
+                    COLLECTED: <b id="evidenceCounter">0</b>
+                </span>
+
+            </div>
+
+            <div class="evidence-intro">
+                <p>
+                    Some evidence is hidden. Investigate suspects and inspect
+                    existing evidence to unlock new discoveries.
+                </p>
+            </div>
+
+            <div class="evidence-grid" id="evidenceGrid"></div>
+
+        </section>
+
+
+        <section id="timeline" class="tab-content">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">RECONSTRUCTION</span>
+                    <h2>Night of the Crime</h2>
+                </div>
+
+                <button class="secondary-btn" onclick="revealTimeline()">
+                    REVEAL TIMELINE
+                </button>
+
+            </div>
+
+            <div id="timelineContent" class="timeline"></div>
+
+        </section>
+
+
+        <section id="interrogation" class="tab-content">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">QUESTIONING ROOM</span>
+                    <h2>Interrogation</h2>
+                </div>
+
+                <span class="counter">READ THEIR STORIES CAREFULLY</span>
+
+            </div>
+
+            <div class="interrogation-layout">
+
+                <div class="interrogation-suspects" id="interrogationSuspects"></div>
+
+                <div class="interrogation-panel">
+
+                    <div id="interrogationWelcome">
+
+                        <div class="big-question">?</div>
+
+                        <h3>Select a suspect</h3>
+
+                        <p>
+                            Choose someone from the left to begin questioning.
+                        </p>
+
+                    </div>
+
+                    <div id="questionArea" class="hidden">
+
+                        <span class="card-label">QUESTION</span>
+
+                        <h3 id="questionText"></h3>
+
+                        <div id="questionOptions"></div>
+
+                        <div id="answerResult"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="accuse" class="tab-content">
+
+            <div class="accusation-card">
+
+                <span class="eyebrow">FINAL DECISION</span>
+
+                <h2>Who Stole The Crown?</h2>
+
+                <p>
+                    You must now make your accusation. You need enough evidence
+                    to support your theory.
+                </p>
+
+                <div class="accusation-warning">
+                    ⚠ You only get <strong>one final accusation.</strong>
+                </div>
+
+                <div class="suspect-choice" id="accusationChoices"></div>
+
+                <button class="accuse-btn" onclick="makeAccusation()">
+                    ⚖ MAKE FINAL ACCUSATION
+                </button>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-box">
+
+            <button class="modal-close" onclick="closeModal()">×</button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <div id="resultScreen" class="result-screen hidden">
+
+        <div class="result-card">
+
+            <div id="resultIcon">♛</div>
+
+            <span class="eyebrow">CASE RESULT</span>
+
+            <h2 id="resultTitle"></h2>
+
+            <p id="resultMessage"></p>
+
+            <div id="resultDetails"></div>
+
+            <button class="primary-btn" onclick="restartGame()">
+                PLAY CASE AGAIN
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+    <span>THE LAST CLUE</span>
+    <small>Interactive Investigation Unit • Case #047</small>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
